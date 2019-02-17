@@ -1,0 +1,13 @@
+<!--------------------    CUSTOM ALERT DIALOG BOX  ------------------------>
+        final Dialog dialog = new Dialog(getContext());
+        dialog.setCancelable(true);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.CUSTOM_LAYOUT);
+
+        dialog.findViewById(R.id.need_help_contact_us).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                dialog.dismiss();
+            }
+        });
+        dialog.show();

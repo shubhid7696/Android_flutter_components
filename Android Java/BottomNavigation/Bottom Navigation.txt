@@ -1,0 +1,140 @@
+*******************************************************************************
+1. Start by adding the relevant support library dependencies.
+dependencies {
+    implementation 'com.android.support:design:28.0.0'
+    // Other Dependencies
+}
+
+*******************************************************************************
+2. Now, add the Bottom Bar to your layout.xml.
+<android.support.design.widget.BottomNavigationView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:itemBackground="?attr/colorPrimary"
+        app:itemIconTint="@android:color/white"
+        app:itemTextColor="@android:color/white"
+        app:menu="@menu/bottombar_menu"/>
+
+*******************************************************************************
+3. Create a new bottombar_menu.xml under …res/menu/.
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+      xmlns:app="http://schemas.android.com/apk/res-auto">
+
+     <item
+        android:id="@+id/bottombaritem_calls"
+        android:icon="@drawable/ic_call_24dp"
+        android:title="Calls"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/bottombaritem_recents"
+        android:icon="@drawable/ic_query_builder_24dp"
+        android:title="Recents"
+        app:showAsAction="ifRoom"/>
+
+    <item
+        android:id="@+id/bottombaritem_trips"
+        android:icon="@drawable/ic_flight_24dp"
+        android:title="Trips"
+        app:showAsAction="ifRoom"/>
+
+</menu>
+
+
+NOTE:
+It is recommended to have at least 3, and at most 5 items in Bottom Navigation.
+
+*******************************************************************************
+4. Connecting Bottom Navigation in Activity.java
+	bottomNavigation = findViewById(R.id.bottom_navigation_view);
+        bottomNavigation.setOnNavigationItemSelectedListener(this); //Here will be error just press Alt + Enter.
+//and this line will be altered.
+	public class MainActivity extends AppCompatActivity implements BottomNavigationView.OnNavigationItemSelectedListener
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
+        switch(menuItem.getItemId()){
+            case R.id.nav_timeline:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new TimelineFragment()).commit();
+                break;
+            case R.id.nav_notification:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new TimelineFragment()).commit();
+                break;
+            case R.id.nav_message:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new MessageFragment()).commit();
+                break;
+            case R.id.nav_profile:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new TimelineFragment()).commit();
+                break;
+        }
+
+        return false;
+    }
+
+*******************************************************************************
+5. I don’t know about you, but I don’t see any state difference.
+Meaning, visually, there’s hardly any difference between items that are resting, and the active item. In short, there is not enough visual contrast to differentiate the two.
+Take a good look at our Bottom Navigation. Now see how it looks like on the Material Docs.
+
+    @Override
+    public boolean onNavigationItemSelected(@NonNull MenuItem menuItem) {
+        switch(menuItem.getItemId()){
+            case R.id.nav_timeline:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new TimelineFragment()).commit();
+                break;
+            case R.id.nav_notification:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new TimelineFragment()).commit();
+                break;
+            case R.id.nav_message:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new MessageFragment()).commit();
+                break;
+            case R.id.nav_profile:
+                getSupportFragmentManager().beginTransaction().replace(R.id.content_view_holder,new TimelineFragment()).commit();
+                break;
+        }
+
+        return false;
+    }
+
+*******************************************************************************
+6. Something has to be done about that. We can quickly take care of this by using XML selectors.
+    Bottom Navigation Styling – Selector States
+    Create selector_bottombar_item.xml under …res/drawable/.
+
+	<selector xmlns:android="http://schemas.android.com/apk/res/android">
+ 	    <item android:color="?attr/colorPrimaryDark" android:state_enabled="false"/>
+	    <item android:color="@android:color/white" android:state_checked="true"/>
+	    <item android:color="@color/white_70"/>
+	</selector>
+
+
+*******************************************************************************
+7. Modify your Activity’s BottomNavigationView widget to use this selector.
+
+    	<android.support.design.widget.BottomNavigationView
+	        android:id="@+id/bottom_nav"
+	        app:itemIconTint="@drawable/selector_bottombar_item"
+	        app:itemTextColor="@drawable/selector_bottombar_item"
+	        app:menu="@menu/bottombar_menu"
+	/>
+
+
+*******************************************************************************
+8. Now keep in mind that this is not mandatory. If you want text visible for all items, then just ignore this and move on to the next section. But for those who want to achieve this effect, read on.
+	Create another selector …res/drawable/selector_bottombar_text.xml.
+
+	<selector xmlns:android="http://schemas.android.com/apk/res/android">
+	    <item android:color="?attr/colorPrimaryDark" android:state_enabled="false"/>
+	    <item android:color="@android:color/white" android:state_checked="true"/>
+	    <item android:color="?attr/colorPrimary"/>
+	</selector>
+
+//also make changes in 
+...
+<android.support.design.widget.BottomNavigationView
+        ...
+        app:itemTextColor="@drawable/selector_bottombar_text"
+        app:menu="@menu/bottombar_menu"/>
+...

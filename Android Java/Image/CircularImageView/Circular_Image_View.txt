@@ -1,0 +1,55 @@
+//Add this dependecy.
+	compile 'de.hdodenhof:circleimageview:2.2.0'
+
+//use this in xml to make circular image.
+	<de.hdodenhof.circleimageview.CircleImageView
+	xmlns:app="http://schemas.android.com/apk/res-auto"
+	android:id="@+id/profile_image"	
+	android:layout_width="96dp"	
+	android:layout_height="96dp"
+	android:src="@drawable/profile"	
+	app:civ_border_width="2dp"
+	app:civ_border_color="#FF000000"/>
+
+//github link for above resource explanation
+	https://github.com/hdodenhof/CircleImageView
+
+//++++++++++++++++++++++++creating custom shape++++++++++++++++++++++++\\
+<shape
+    android:innerRadius="0dp"
+    android:shape="ring"
+    android:thicknessRatio="1"
+    android:useLevel="false" >
+
+    <solid android:color="@android:color/transparent" />
+
+    <stroke
+        android:width="100dp"
+        android:color="#FFFFFFFF" />
+</shape>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:drawable="@drawable/your_image" />
+    <item android:drawable="@drawable/circle" />
+</layer-list>
+
+
+
+//++++++++++++++++++++++++LAST RESORT++++++++++++++++++++++++\\
+  you can use 'Glide'
+
+  compile 'com.github.bumptech.glide:glide:3.7.0'
+
+  basically it is a network library but you can also use this for circular imageView and gif it have a very good memory management
+
+
+  ImageView img=(ImageView)findViewById(R.id.img_test);
+
+   Glide.with(this).load("your image path").asBitmap().placeholder(R.drawable.logo_bk).centerCrop().into(new BitmapImageViewTarget(img) {
+        @Override
+        protected void setResource(Bitmap resource) {
+            RoundedBitmapDrawable circularBitmapDrawable =
+                    RoundedBitmapDrawableFactory.create(this.getResources(), resource);
+            circularBitmapDrawable.setCircular(true);
+            img.setImageDrawable(circularBitmapDrawable);
+        }
+    });

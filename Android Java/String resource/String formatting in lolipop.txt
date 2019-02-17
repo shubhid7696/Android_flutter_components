@@ -1,0 +1,9 @@
+<!-- String formatting not working in liliopop so made few changes for lolipop -->
+
+
+        textViewBanner = view.findViewById(R.id.home_banner_skl);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            textViewBanner.setText(Html.fromHtml(getString(R.string.home_title_for_lolipop)));
+        }else{
+		// ---------- set no text as it will pickup by default text from string resource. ----------
+	}

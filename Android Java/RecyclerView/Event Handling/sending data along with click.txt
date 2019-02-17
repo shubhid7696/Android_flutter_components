@@ -1,0 +1,26 @@
+---------------------------SENDING FRAGMENT-------------------------
+    @Override
+    public void onClick(View v) {
+
+    String title = titleTextView.getText().toString();
+    String author = authorTextView.getText().toString();    //two text views defined on top of the viewHolder
+
+   Bundle bundle = new Bundle();
+   bundle.putString("title", title);
+   bundle.putString("author", author);
+
+   BookFragment bookFragment = new BookFragment();
+   bookFragment.setArguments(bundle);
+
+   AppCompatActivity activity = (AppCompatActivity) v.getContext();
+   activity.getSupportFragmentManager().beginTransaction().replace(R.id.frame_layout, bookFragment).addToBackStack(null).commit();
+
+        }
+---------------------------RECIEVING FRAGMENT-------------------------
+ View view = inflater.inflate(R.layout.fragment_book, container, false);
+
+ Bundle bundle = this.getArguments();
+ if(bundle != null){
+ String title = bundle.get("title").toString();
+ String author = bundle.get("author").toString();
+ }

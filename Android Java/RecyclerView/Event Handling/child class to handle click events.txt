@@ -1,0 +1,37 @@
+    class MyViewHolder extends RecyclerView.ViewHolder implements View.OnClickListener {
+        TextView title;
+        ImageView icon;
+
+        public MyViewHolder(View itemView) {
+            super(itemView);
+            context = itemView.getContext();
+            title = (TextView) itemView.findViewById(R.id.listText);
+            icon = (ImageView) itemView.findViewById(R.id.listIcon);
+            itemView.setClickable(true);
+            itemView.setOnClickListener(this);
+        }
+
+        @Override
+        public void onClick(View v) {
+
+            final Intent intent;
+            switch (getPosition()) {
+                case 0:
+                    intent = new Intent(context, next.class);
+                    break;
+
+                case 1:
+                    intent = new Intent(context, next.class);
+                    break;
+
+                case 2:
+                    intent = new Intent(context, next.class);
+                    break;
+                default:
+                    intent = new Intent(context, next.class);
+                    break;
+            }
+            context.startActivity(intent);
+        }
+    }
+};

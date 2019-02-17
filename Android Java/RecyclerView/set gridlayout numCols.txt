@@ -1,0 +1,30 @@
+use this method to set number of columns depending upon the width of the device
+
+	int mNoOfColumns = calculateNoOfColumns(getContext());
+        recyclerView = view.findViewById(R.id.diffrent_services);
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(),mNoOfColumns));
+        recyclerView.setAdapter(new ServicesRecycleAdapter(getContext()));
+
+
+
+    public static int calculateNoOfColumns(Context context) {
+        DisplayMetrics displayMetrics = context.getResources().getDisplayMetrics();
+        float dpWidth = displayMetrics.widthPixels / displayMetrics.density;
+        int noOfColumns = (int) (dpWidth / 180);
+        return noOfColumns;
+    }
+
+to keep items in center just set width of the custom layout to match parent.
+
+<?xml version="1.0" encoding="utf-8"?>
+	<LinearLayout 
+	    android:layout_width="match_parent"
+	   	 android:layout_height="wrap_content"
+	    android:layout_gravity="center"
+	    android:gravity="center"
+	    android:orientation="vertical">
+
+	    <ImageView />
+
+	    <TextView />
+		</LinearLayout>

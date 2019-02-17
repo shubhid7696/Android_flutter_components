@@ -1,0 +1,29 @@
+ <android.support.design.widget.TextInputLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+
+<!-------------------- adding these lines will add eye drawable to show hide password ----------------------------!>
+
+                app:passwordToggleEnabled="true"
+                app:passwordToggleTint="@color/colorPrimary"
+
+<!-------------------- toadd custom drawable ----------------------------!>
+	//Must create seperate drawable file as given below .
+		app:passwordToggleDrawable="@drawable/show_password_selector"
+
+                app:hintTextAppearance="@style/AppTheme.TextFloatLabelAppearance">
+
+                <android.support.design.widget.TextInputEditText
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:hint="PASSWORD"
+                    android:inputType="textPassword"
+                    android:maxLines="1" />
+            </android.support.design.widget.TextInputLayout>
+
+<!----------=====================Selector file==================--------------!>
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+<item android:drawable="@drawable/ic_visibility_black_18dp" android:state_checked="true"/>
+<item android:drawable="@drawable/ic_visibility_off_black_18dp"/>
+</selector>

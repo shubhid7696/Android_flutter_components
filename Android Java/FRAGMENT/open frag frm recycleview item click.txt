@@ -1,0 +1,16 @@
+
+    @Override
+    public void onBindViewHolder(@NonNull MyViewHolder myViewHolder, int i) {
+        myViewHolder.imageView.setImageResource(serviceItems.get(i).getImage());
+        myViewHolder.button.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Toast.makeText(context, "an id must be assigned to it so that buy service request can be sent ", Toast.LENGTH_SHORT).show();
+
+                    AppCompatActivity activity = (AppCompatActivity) v.getContext();
+                    Fragment myFragment = new BuyService_fragment();
+                    activity.getSupportFragmentManager().beginTransaction().replace(R.id.signUp_holder, myFragment).addToBackStack(null).commit();
+            }
+        });
+
+    }

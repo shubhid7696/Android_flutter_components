@@ -1,0 +1,43 @@
+============================INITIALIZATION============================
+SharedPreferences pref = getApplicationContext().getSharedPreferences("MyPref", 0);
+// 0 - for private mode
+Editor editor = pref.edit();
+
+
+============================STORING DATA============================
+//+++++editor.commit() is used in order to save changes to shared preferences.
+
+editor.putBoolean("key_name", true); // Storing boolean - true/false
+editor.putString("key_name", "string value"); // Storing string
+editor.putInt("key_name", "int value"); // Storing integer
+editor.putFloat("key_name", "float value"); // Storing float
+editor.putLong("key_name", "long value"); // Storing long
+ 
+editor.commit(); // commit changes
+
+
+============================RETRIEVING DATA============================
+//+++++Data can be retrieved from saved preferences by calling getString() as follows:
+
+pref.getString("key_name", null); // getting String
+pref.getInt("key_name", -1); // getting Integer
+pref.getFloat("key_name", null); // getting Float
+pref.getLong("key_name", null); // getting Long
+pref.getBoolean("key_name", null); // getting boolean
+
+============================CLEARING or DELETING DATA============================
+//+++++remove(“key_name”) is used to delete that particular value.
+//+++++clear() is used to remove all data
+
+
+editor.remove("name"); // will delete key name
+editor.remove("email"); // will delete key email
+ 
+editor.commit(); // commit changes
+
+editor.clear();
+editor.commit(); // commit changes
+
+============================TO CHECK IF A SHARED PREFRENCE EXIST OR NOT============================
+SharedPreferences has a contains(String key) method, which can be used to check if an entry with the given key exists.
+

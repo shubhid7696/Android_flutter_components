@@ -1,0 +1,4 @@
+this one is inside recyclerview adapter and with kotlin
+
+holder.itemView.context.startActivity( Intent(Intent.ACTION_VIEW,Uri.parse(mContext.getString(R.string.play_store_app_link))))
+

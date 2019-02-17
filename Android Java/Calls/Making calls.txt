@@ -1,0 +1,14 @@
+https://google-developer-training.github.io/android-developer-phone-sms-course/Lesson%201/1_c_phone_calls.html
+
+
+
+The PhoneNumberUtils class provides utility methods for normalizing and formatting phone number strings. For example, to remove extraneous characters such as dashes and parentheses, use the normalizeNumber() method, which removes characters other than digits from a phone number string. For example, the statement below normalizes a phone number entered into an EditText view named editText:
+
+String normalizedPhoneNumber =
+             PhoneNumberUtils.normalizeNumber(editText.getText().toString());
+
+Note: The normalizeNumber() method, added to Android API level 21 (corresponding to Lollipop), is not available in older versions of the API.
+Use the formatNumber() method to format a phone number string for a specific country if the given number doesn't include a country code. You can use Locale.getDefault().getCountry() to get the current country setting, or use the ISO 3166-1 two-letter country code to specify a country to use:
+
+String formattedNumber = PhoneNumberUtils.formatNumber(normalizedPhoneNumber,
+                    Locale.getDefault().getCountry());

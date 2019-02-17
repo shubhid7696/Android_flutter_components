@@ -1,0 +1,27 @@
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        //to hide the status bar in splash activity.
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_FULLSCREEN
+
+        setContentView(R.layout.activity_splash);
+
+        val background = object : Thread() {
+            override fun run() {
+                try {
+                    Thread.sleep(5000);
+                    startActivity(Intent(baseContext, MainActivity::class.java));
+                } catch (e: Exception) {
+                    e.printStackTrace();
+                }
+            }
+        }
+        background.start();
+    }
+
+
+--------------------OR---------------------
+
+            Handler().postDelayed({
+            startActivity(Intent(this,MainActivity::class.java));
+        },3000);

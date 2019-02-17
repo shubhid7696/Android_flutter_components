@@ -1,0 +1,103 @@
+    <android.support.design.widget.AppBarLayout
+        android:id="@+id/appBarLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:theme="@style/AppTheme.AppBarOverlay"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0">
+
+        <android.support.design.widget.TabLayout
+            android:id="@+id/tab_layout_holder"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:background="@android:color/white"
+            app:tabGravity="fill"//%%%%%%%%%%%%%%%%%%%%to cover all the avaliable space
+	    app:tabMode="Scrollable"??%%%%%%%%%%%%%%%%% % if more than 2 3 tab item in tab layout
+            app:tabIndicatorHeight="10dp"
+            app:tabSelectedTextColor="@color/colorPrimary">
+
+            <android.support.design.widget.TabItem
+                android:id="@+id/home"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HOME" />
+
+            <android.support.design.widget.TabItem
+                android:id="@+id/reports"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="REPORTS" />
+
+            <android.support.design.widget.TabItem
+                android:id="@+id/panchang"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="PANCHANG" />
+
+            <android.support.design.widget.TabItem
+                android:id="@+id/horoscope"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HOROSCOPE" />
+        </android.support.design.widget.TabLayout>
+    </android.support.design.widget.AppBarLayout>
+
+    <android.support.v4.view.ViewPager
+        android:id="@+id/viewPager"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/appBarLayout"
+        app:layout_constraintVertical_bias="0.0">
+
+    </android.support.v4.view.ViewPager>
+
+<!======================JAVA CODE TO HANDLE TABLAYOUT ITEM AND SWIPE VIEWPAGER=================================!>
+
+        TabLayout tabLayout = findViewById(R.id.tab_layout_holder);
+        viewPager = findViewById(R.id.viewPager);
+
+        TabItem Home = findViewById(R.id.home);
+        TabItem Reports = findViewById(R.id.reports);
+        TabItem Panchang = findViewById(R.id.panchang);
+        TabItem Horoscope = findViewById(R.id.horoscope);
+
+        pageAdapter = new PageAdapter(getSupportFragmentManager(), tabLayout.getTabCount());
+        viewPager.setAdapter(pageAdapter);
+        tabLayout.addOnTabSelectedListener(new TabLayout.BaseOnTabSelectedListener() {
+            @Override
+            public void onTabSelected(TabLayout.Tab tab) {
+
+                if (tab.getPosition() == 0) {
+                    ChangeTitle("Home");
+                } else if (tab.getPosition() == 1)
+                    ChangeTitle("Reports");
+                else if (tab.getPosition() == 2)
+                    ChangeTitle("Panchang");
+                else
+                    ChangeTitle("Horoscope");
+                viewPager.setCurrentItem(tab.getPosition());
+            }
+
+            @Override
+            public void onTabUnselected(TabLayout.Tab tab) {
+
+            }
+
+            @Override
+            public void onTabReselected(TabLayout.Tab tab) {
+
+            }
+        });
+
+        viewPager.addOnPageChangeListener(new TabLayout.TabLayoutOnPageChangeListener(tabLayout));
+
+
+

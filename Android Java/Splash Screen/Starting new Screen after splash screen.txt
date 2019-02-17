@@ -1,0 +1,30 @@
+<!--  WITHOUT ANIMATION -->
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                startActivity(new Intent(SplashActivity.this,MainActivity.class));
+            }
+        }, 2000);
+
+
+<!--  WITH ANIMATION -->
+        new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                Intent intent = new Intent(SplashActivity.this, Main2Activity.class);
+                startActivity(intent);
+ 		//------------------animation with fade_in and Fade_out effect.------------------
+                overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+                finish();
+            }
+        }, 2000);
+
+
+<!--  2ND WAY FOR ANIMATION -->
+        final Bundle bndlAnim = ActivityOptions.makeCustomAnimation(getApplicationContext(), R.anim.slide_in_right, R.anim.slide_out_left).toBundle();
+            new Handler().postDelayed(new Runnable() {
+            @Override
+            public void run() {
+                    startActivity(new Intent(Main2Activity.this, AboutActivity.class), bndlAnimation);
+                }
+            }, 250);

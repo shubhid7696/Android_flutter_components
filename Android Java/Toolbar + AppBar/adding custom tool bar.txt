@@ -1,0 +1,57 @@
+    <android.support.design.widget.AppBarLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:animateLayoutChanges="true">
+
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/timeline_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@android:color/white"
+            app:layout_scrollFlags="enterAlways|scroll|snap"
+            app:titleTextColor="@color/colorPrimaryDark"/>
+    </android.support.design.widget.AppBarLayout>
+
+---------------------------------OR--------------------------------
+simple just 
+        <android.support.v7.widget.Toolbar
+            android:id="@+id/profile_toolbar"
+            android:layout_width="match_parent"
+            android:layout_height="?attr/actionBarSize"
+            android:background="@android:color/white"
+            app:layout_scrollFlags="enterAlways|scroll|snap"
+            app:titleTextColor="@color/colorPrimaryDark"/>
+
+-----------------For Adding hide show functionality----------------
+
+add this line 
+
+            app:layout_scrollFlags="enterAlways|scroll|snap"
+
+in toolbar xml tag
+select two or three options.
+
+scroll -->	  will be scrolled along with the content.
+enterAlways -->   when content is pulled down, immediately app bar will appear.
+snap -->  	  when the AppBar is half scrolled and content scrolling stopped, 
+	 	  this will allow the AppBar to settle either hidden or appear based on the scrolled size of Toolbar.
+
+
+-----------------For Adding toolbar in activity layout----------------
+	setSupportActionBar(toolbar_id);
+-----------------For Adding toolbar in fragment layout----------------
+ 	((AppCompatActivity) getActivity()).setSupportActionBar(toolbar_id)
+//.setTitle(R.string.title);
+//.setSubtitle(R.string.subtitle);
+
+
+//===============TO SHOW OPTIONS MENU IN CUSTOM TOOLBAR IN FRAGMENT ===================
+	
+	Toolbar toolbar = view.findViewById(R.id.contact_us_toolbar);
+        ((AppCompatActivity) getActivity()).setSupportActionBar(toolbar);
+        setHasOptionsMenu(true);
+~~~~~~~~~~~~ AND THEN CODE OF SETTING OPTION MENU ~~~~~~~~~~~~~~~
+
+
+
+

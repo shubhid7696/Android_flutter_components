@@ -1,0 +1,23 @@
+ADDING THIS LINE IN APPTHEME IN STYLES.XML
+
+<item name="android:windowDisablePreview">true</item>
+
+-----------------------OR-------------------------
+
+<item name="android:windowBackground">@android:color/black</item>
+
+
+
+style.xml
+
+<!-- Base application theme. -->
+ <style name="AppTheme" parent="Theme.AppCompat.Light.NoActionBar">
+
+        <!-- Customize your theme here. -->
+        <item name="drawerArrowStyle">@style/DrawerArrowStyle</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowDisablePreview">true</item>
+        <item name="android:windowBackground">@null</item>
+        <item name="android:windowIsTranslucent">true</item>
+
+ </style>

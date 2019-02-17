@@ -1,0 +1,28 @@
+setting custom layout in options menu.
+
+<!------------------- menu resource file ---------------->
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/contact_us_send_mail"
+        android:title="sned"
+        app:actionLayout="@layout/timeline_im_up_for"
+        app:showAsAction="always"/>
+</menu>
+
+
+<!-------------------- main fragment resource file ----------------------->
+        View view = inflater.inflate(R.layout.fragment_timeline, container, false);
+
+        Toolbar toolbar = view.findViewById(R.id.timeline_toolbar);
+        ((AppCompatActivity)getActivity()).setSupportActionBar(toolbar);
+        setHasOptionsMenu(true);
+
+
+outside onCreate
+
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        inflater.inflate(R.menu.i_m_up_for,menu);
+        super.onCreateOptionsMenu(menu, inflater);
+    }

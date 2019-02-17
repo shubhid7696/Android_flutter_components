@@ -1,0 +1,2 @@
+app:contentInsetEnd="0dp"
+app:contentInsetStart="0dp"

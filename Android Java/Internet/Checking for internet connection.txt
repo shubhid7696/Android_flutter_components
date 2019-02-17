@@ -1,0 +1,19 @@
+<!-- 	this method is called inside onCreate of an activity 	-->
+
+    if(CheckConnection()){
+        Toast.makeText(this, "Connected to internet", Toast.LENGTH_SHORT).show();
+    }else{
+        Toast.makeText(this, "NO internet connection", Toast.LENGTH_SHORT).show();
+    }
+
+
+    private boolean CheckConnection() {
+        ConnectivityManager cm =
+                (ConnectivityManager)this.getSystemService(Context.CONNECTIVITY_SERVICE);
+
+        NetworkInfo activeNetwork = cm.getActiveNetworkInfo();
+        boolean isConnected = activeNetwork != null &&
+                activeNetwork.isConnectedOrConnecting();
+
+        return isConnected;//returns true is connected otherwise false if not connected.
+    }

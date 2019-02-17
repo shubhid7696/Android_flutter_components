@@ -1,0 +1,35 @@
+<!-- ++++++++++++++++++++FIRST METHOD++++++++++++++++++++ -->
+    <?xml version="1.0" encoding="utf-8"?>
+    <!DOCTYPE resources [
+      <!ENTITY appname "MyAppName">
+      <!ENTITY author "MrGreen">
+    ]>
+
+<resources>
+    <string name="app_name">&appname;</string>
+    <string name="description">The &appname; app was created by &author;</string>
+</resources>
+
+
+res/raw/entities.ent:
+
+<!ENTITY appname "MyAppName">
+<!ENTITY author "MrGreen">
+
+res/values/string.xml:
+
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE resources [
+    <!ENTITY % ents SYSTEM "./res/raw/entities.ent">
+    %ents;   
+]>
+
+<resources>
+    <string name="app_name">&appname;</string>
+    <string name="description">The &appname; app was created by &author;</string>
+</resources>
+
+<!-- ++++++++++++++++++++SECOND METHOD++++++++++++++++++++ -->
+<string name="app_name">My App</string>
+<string name="activity_title">@string/app_name</string>
+<string name="message_title">@string/app_name</string>

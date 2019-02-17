@@ -1,0 +1,2 @@
+Use &#160; for non-breakable whitespace.
+Use &#032; for regular space.

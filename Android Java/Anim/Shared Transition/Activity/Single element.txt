@@ -1,0 +1,29 @@
+/ -- -- -- -- -- -- -- INSIDE XML -- -- -- -- -- -- -- /
+    <ImageView
+        android:id="@+id/imageview"
+        android:layout_width="128dp"
+        android:layout_height="96dp"
+        android:layout_alignParentBottom="true"
+        android:layout_centerHorizontal="true"
+        android:scaleType="centerCrop"
+        android:src="@drawable/lion"
+        
+	android:transitionName="simple_activity_transition"//THIS NAME
+	
+	/>
+
+//=================SHARED TRANSITION NAME MUST BE SAME IN BOTH LAYOUT==============
+
+IN EXIT ACTIVITY 
+
+        imageView = findViewById(R.id.imageview);
+        findViewById(R.id.button).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                Intent intent = new Intent(MainActivity.this, Main2Activity.class);
+                ActivityOptionsCompat options = ActivityOptionsCompat.
+                        makeSceneTransitionAnimation(MainActivity.this,imageView,ViewCompat.getTransitionName(imageView));
+                startActivity(intent, options.toBundle());
+            }
+        });

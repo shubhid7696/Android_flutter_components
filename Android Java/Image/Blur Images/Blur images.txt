@@ -1,0 +1,8 @@
+Use the BlurBuilder.java file 
+
+and inside on create
+
+	profile_Image = (ImageView) findViewById(R.id.profile_imageView);
+
+        Bitmap resultBmp = BlurBuilder.blur(getContext(), BitmapFactory.decodeResource(getResources(), R.drawable.a));
+        profile_Image.setImageBitmap(resultBmp);

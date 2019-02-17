@@ -1,0 +1,56 @@
+<! ----------	   CREATING XML ITEM	---------- !>
+        <TextView
+            android:id="@+id/selecting_a_reson"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/choose_reason"
+            android:textSize="20dp"
+            android:layout_marginRight="8dp"
+            android:padding="8dp"
+            android:layout_weight="1"
+            android:drawableRight="@drawable/ic_arrow_down"
+            />
+
+<! ----------	   CREATE A MENU RESOURCE FILE	---------- !>
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/choose_reason"
+        android:title="@string/choose_reason"/>
+    <item android:id="@+id/technical"
+        android:title="@string/technical"/>
+    <item android:id="@+id/comprehension"
+        android:title="@string/comprehension"/>
+    <item android:id="@+id/credits"
+        android:title="@string/credits"/>
+    <item android:id="@+id/managing_account"
+        android:title="@string/managing_account"/>
+    <item android:id="@+id/suggestion"
+        android:title="@string/suggestion"/>
+    <item android:id="@+id/other"
+        android:title="@string/other"/>
+</menu>
+
+<! ----------	   JAVA CODE TO HANDLE POP UP MENU EVENTS	---------- !>
+	//--------------inside oncreate-----------------
+	button = (Button) findViewById(R.id.selecting_a_reson );  
+        button.setOnClickListener(new View.OnClickListener() {  
+            @Override  
+            public void onClick(View v) {  
+                //Creating the instance of PopupMenu  
+                PopupMenu popup = new PopupMenu(MainActivity.this, button);  
+                //Inflating the Popup using xml file  
+                popup.getMenuInflater().inflate(R.menu.popup_menu, popup.getMenu());  
+  
+                //registering popup with OnMenuItemClickListener  
+                popup.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {  
+                    public boolean onMenuItemClick(MenuItem item) {  
+                        Toast.makeText(MainActivity.this,"You Clicked : " + item.getTitle(), Toast.LENGTH_SHORT).show();  
+                        return true;  
+                    }  
+                });  
+  
+                popup.show();//showing popup menu  
+            }  
+        });//closing the setOnClickListener method  
+
+	//--------------outside oncreate-----------------

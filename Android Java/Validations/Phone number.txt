@@ -1,0 +1,25 @@
+feedbackSubmit.setOnClickListener(new View.OnClickListener() {
+            public void onClick(View v) {
+                boolean val = true;
+                phone = feedbackPhone.getText().toString();
+
+                if(phone.isEmpty() || phone.length()> 10 || phone.length()< 10){
+                    feedbackPhone.setError("Invalid Phone");
+                    val = false;
+                }
+		else {
+                    Toast.makeText(getContext(), "some error ouccured", Toast.LENGTH_SHORT).show();
+                    feedbackName.startAnimation(new Animation().shakeError());
+                    feedbackPhone.startAnimation(new Animation().shakeError());
+                    feedbackEmail.startAnimation(new Animation().shakeError());
+                    feedbackMsg.startAnimation(new Animation().shakeError());
+                }
+            }
+        });
+
+
+
+public boolean validCellPhone(String number){
+
+   return android.util.Patterns.PHONE.matcher(number).matches();
+}

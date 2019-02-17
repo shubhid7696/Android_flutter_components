@@ -1,0 +1,88 @@
+-------------------------------------XML CODE-------------------------------------
+    <GridView
+        android:id="@+id/horoscope_signs_gridLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:numColumns="3"
+        android:paddingTop="8dp"
+        android:paddingRight="8dp"
+        android:paddingLeft="8dp"
+        android:scrollbars="none"
+        android:clipToPadding="false"
+        android:stretchMode="columnWidth"
+        android:verticalSpacing="5dp"
+        android:horizontalSpacing="5dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0">
+
+    </GridView>
+
+
+-------------------------------------JAVA CODE-------------------------------------
+
+GridView gridView = view.findViewById(R.id.horoscope_signs_gridLayout);
+        gridView.setAdapter(new CustomGridAdapter(context,images));
+        gridView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
+            public void onItemClick(AdapterView<?> parent, View v,
+                                    int position, long id) {
+                Toast.makeText(getContext(), "jkashfkas"+position, Toast.LENGTH_SHORT).show();
+                getActivity().startActivity(new Intent(getActivity(),HoroScopeActivity.class));
+            }
+        });
+
+
+-------------------------------------GRID ADAPTER-------------------------------------
+public class CustomGridAdapter extends BaseAdapter {
+
+    private Context context;
+    private String[] signs;
+    private String[] signs_dates;
+    private int[] images;
+
+    public CustomGridAdapter(Context context, int[] images) {
+        this.context = context;
+        this.images = images;
+        this.signs = context.getResources().getStringArray(R.array.signs);
+        this.signs_dates = context.getResources().getStringArray(R.array.signs_dates);
+    }
+
+    @Override
+    public int getCount() {
+        return signs.length;
+    }
+
+    @Override
+    public Object getItem(int position) {
+        return null;
+    }
+
+    @Override
+    public long getItemId(int position) {
+        return 0;
+    }
+
+    @Override
+    public View getView(int position, View convertView, ViewGroup parent) {
+        View grid;
+        TextView textView,textView1;
+        LayoutInflater inflater = (LayoutInflater) context.getSystemService(Context.LAYOUT_INFLATER_SERVICE);
+        if (convertView == null) {
+
+            grid = new View(context);
+            grid = inflater.inflate(R.layout.layout_signs_horoscope, null);
+            textView =  grid.findViewById(R.id.sign_name_Holder);
+            textView1 =  grid.findViewById(R.id.sign_date_Holder);
+            ImageView imageView = grid.findViewById(R.id.sign_Icon_Holder);
+            textView.setText(signs[position]);
+            textView1.setText(signs_dates[position]);
+            imageView.setImageResource(images[position]);
+        } else {
+            grid = (View) convertView;
+        }
+
+        return grid;
+    }
+}

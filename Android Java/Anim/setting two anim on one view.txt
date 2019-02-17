@@ -1,0 +1,19 @@
+final AnimatorSet mAnimatorSet = new AnimatorSet();
+  mAnimatorSet.playTogether(
+                 ObjectAnimator.ofFloat(target_view,"scaleX",1,0.9f,0.9f,1.1f,1.1f,1),
+                 ObjectAnimator.ofFloat(target_view,"scaleY",1,0.9f,0.9f,1.1f,1.1f,1),
+                 ObjectAnimator.ofFloat(target_view,"rotation",0 ,-3 , -3, 3, -3, 3, -3,3,-3,3,-3,0)
+         );
+  mAnimatorSet.setDuration(2000);
+  mAnimatorSet.start();
+  mAnimatorSet.addListener(new AnimatorListener()
+  {
+   
+   
+   @Override
+   public void onAnimationEnd(Animator animation)
+   {
+   
+    
+   }
+});

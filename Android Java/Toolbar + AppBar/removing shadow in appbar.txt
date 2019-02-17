@@ -1,0 +1,13 @@
+working -->  app:elevation="0dp"
+
+not tested
+1. --> 
+	app:elevation="0dp" combinded with 
+	android:translationZ="0.1dp"
+
+2. -->
+	
+	this problem occurs when api version >= 21,
+	if you do not want to change the elevation, you can use:
+
+	appBar.setOutlineProvider(null);

@@ -1,0 +1,7 @@
+ObjectAnimator anim = ObjectAnimator.ofInt(ID OF THE VIEW, "backgroundColor", Color.WHITE, Color.RED,
+ Color.WHITE);
+ anim.setDuration(1500);
+ anim.setEvaluator(new ArgbEvaluator());
+ anim.setRepeatMode(Animation.REVERSE);
+ anim.setRepeatCount(Animation.INFINITE);
+ anim.start();

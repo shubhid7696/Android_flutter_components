@@ -1,0 +1,17 @@
+//YOU DON'T NEED TO MENTION ANYTHING IN MANIFEST FILE TO USE THIS METHOD.
+Intent i = new Intent(this,SecondActivity.class);
+startActivity(i);
+
+
+//YOU NEED TO MENTION ANYTHING IN MANIFEST FILE TO USE THIS METHOD.
+<action android:name="com.package.Activity_Name"/> 	
+<action android:name="android.intent.category.DEFAULT"/>
+
+=====1.1=====
+Intent i = new Intent("com.package.Activity_Name");
+startActivity(i);
+
+=====1.2=====
+Intent i = new Intent();
+i.setClassName("package name","com.package.Activity_Name");
+startActivity(i);

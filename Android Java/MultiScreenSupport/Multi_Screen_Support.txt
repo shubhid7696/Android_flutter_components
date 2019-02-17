@@ -1,0 +1,5 @@
+<<-------------- in android studio switch to project view -------------->>
+//		goto create orientaton icon and select create a layout for tablet.
+
+and apply changes there.
+

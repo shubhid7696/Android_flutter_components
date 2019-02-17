@@ -1,0 +1,36 @@
+used this tutorial 
+https://www.youtube.com/watch?v=bROui4ID9_Q
+
+along with this
+https://pub.dartlang.org/packages/google_sign_in#-installing-tab-
+
+use example by flutter team from here
+https://github.com/flutter/plugins/blob/master/packages/google_sign_in/example/lib/main.dart
+
+
+also need to install http from here 
+use this link below
+https://pub.dartlang.org/packages/http#-installing-tab-
+=======================================================================
+copy paste dependecies from there example file
+
+
+used this to slove gradle error
+Use only this dependencies in android/build.gradle and remove any other dependencies
+
+classpath 'com.android.tools.build:gradle:3.1.2'
+classpath 'com.google.gms:google-services:3.2.1' 
+And in pubspec.yaml use only these versions to avoid gradle errors:
+
+cloud_firestore: 0.7.3 
+firebase_admob: 0.5.5
+firebase_auth: 0.5.11
+google_sign_in: 3.0.4
+firebase_analytic: 1.0.1
+firebase_core: 0.2.4 
+firebase_database: 1.0.1 
+firebase_dynamic_links: 0.02
+firebase_messaging: 1.0.2
+firebase_performance: 0.0.3
+firebase_remote_config: 0.0.4
+firebase_storage: 0.3.7

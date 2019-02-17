@@ -1,0 +1,11 @@
+Android, How to limit width of TextView (and add three dots at the end of text)?
+
+android:ellipsize="end" 
+android:maxLines="1"
+
+
+android:maxLines="1" --> This just forces the text to one line. Any extra text is hidden.
+android:ellipsize="end"  --> This cuts off the text that doesn't fit but lets users know that the text has been truncated by adding an ellipsis (the three dots).
+android:ellipsize="marquee"  --> This makes the text scroll automatically across the TextView. Note that sometimes it needs to be set in code:
+	textView.setSelected(true); prefer not to use it, but when I take it out, the marquee doesn't scroll anymore
+android:scrollHorizontally="true" --> This allows the user to manually scroll to see the whole line of text.

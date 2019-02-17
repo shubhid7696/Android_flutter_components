@@ -1,0 +1,4 @@
+Using constrain set to change between layouts so must keep track of current layout using one boolean variable.
+
+Without transition manager layouts will be changed instantly
+With transition manager layouts change will be animated.

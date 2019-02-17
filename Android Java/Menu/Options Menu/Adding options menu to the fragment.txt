@@ -1,0 +1,28 @@
+1. Add a menu resource 
+2. ADD THIS METHOD BELOW TO SHOW OPTIONS MENU.
+    @Override
+    public void onCreateOptionsMenu(Menu menu, MenuInflater inflater) {
+        inflater.inflate(R.menu.send_icon_menu, menu);
+        super.onCreateOptionsMenu(menu, inflater);
+    }
+3. ADD THIS METHOD BELOW TO HANDLE OPTIONS MENU ITEM CLICKS 
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        switch (item.getItemId()) {
+            case R.id.contact_us_send_mail:
+                validateForm();
+                break;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+//===============TO SHOW OPTIONS MENU IN CUSTOM TOOLBAR IN FRAGMENT ===================
+	
+	Toolbar toolbar = view.findViewById(R.id.contact_us_toolbar);
+        ((AppCompatActivity) getActivity()).setSupportActionBar(toolbar);
+        setHasOptionsMenu(true);
+
+
+
+
+

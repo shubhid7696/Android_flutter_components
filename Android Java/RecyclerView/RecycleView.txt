@@ -1,0 +1,53 @@
+//////////getting id\\\\\\\\\\\\\\\\\\
+/////////setting layout manager\\\\\\\
+////////setting adapter.\\\\\\\\\\\\\\
+
+        recyclerView = view.findViewById(R.id.diffrent_services);
+        recyclerView.setLayoutManager(new GridLayoutManager(getContext(),mNoOfColumns));
+        recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.VERTICAL,false));
+        recyclerView.setLayoutManager(new LinearLayoutManager(context,LinearLayoutManager.HORIZONTAL,false));
+        recyclerView.setAdapter(new ServicesRecycleAdapter(getContext()));
+
+
+/////////////////////ADAPTER FOR RECYCLERVIEW\\\\\\\\\\\\\\\\\\\\\\\\\
+public class CustomServiceAdapter extends RecyclerView.Adapter<CustomServiceAdapter.MyViewHolder> {
+    private Context context;
+    private ArrayList<String> service;
+
+    public CustomServiceAdapter(Context context, ArrayList<String> service) {
+        this.context = context;
+        this.service = service;
+    }
+
+    @NonNull
+    @Override
+    public MyViewHolder onCreateViewHolder(@NonNull ViewGroup viewGroup, int i) {
+
+	+++++++++++++Either use this one+++++++++++++
+        View view;
+        LayoutInflater inflater = LayoutInflater.from(context);
+        view = inflater.inflate(R.layout.services_item,viewGroup,false);
+        return new MyViewHolder(view);
+
+	+++++++++++++Or else use this one+++++++++++++
+        return new MyViewHolder(LayoutInflater.from(context).inflate(R.layout.services_list,viewGroup,false));
+    }
+
+    @Override
+    public void onBindViewHolder(@NonNull MyViewHolder myViewHolder, int i) {
+        myViewHolder.textView.setText(this.service.get(i));
+    }
+
+    @Override
+    public int getItemCount() {
+        return this.service.size();
+    }
+
+    public class MyViewHolder extends RecyclerView.ViewHolder {
+        TextView textView;
+        public MyViewHolder(@NonNull View itemView) {
+            super(itemView);
+            textView = itemView.findViewById(R.id.service_name);
+        }
+    }
+}

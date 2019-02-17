@@ -1,0 +1,51 @@
+<!--    ------------ ADDING BACK ICON IN TOOLBAR -----------------  -->
+1. METHOD1 
+ADD THIS METHOD OUTSIDE ON CREATE
+
+    @Override
+    public boolean onSupportNavigateUp() {
+        onBackPressed();
+        return true;
+    }
+
+THIS ONE INSIDE ONCREATE
+
+        Toolbar toolbar = findViewById(R.id.profile_activity_toolbar);
+        setSupportActionBar(toolbar);//TO SET CUSTOM TOOLBAR IN PLACE OF ACTION BAR
+        getSupportActionBar().setHomeAsUpIndicator(R.drawable.ic_back_icon);//SETTING BACK ICON USING JAVA
+        getSupportActionBar().setDisplayHomeAsUpEnabled(true);//DISPLAY IN IN ACTION BAR
+        getSupportActionBar().setDisplayShowHomeEnabled(true);
+
+        getSupportActionBar().setTitle("Profile Activity");//SETTING TITLE.
+
+#############################################################################
+1. METHOD2
+
+ADDING THIS LINE TO TOOLBAR INSIDE XML
+
+        app:navigationIcon="@drawable/ic_back_icon"//IN XML
+
+	//JAVA CODE TO HANDLE ON CLICK
+        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                onBackPressed();
+            }
+        });
+
+<|-------------------				-------------------|>
+            app:onNavigationBackClick="@{1}"
+	
+
+public class YourViewModel ....
+
+@BindingAdapter("onNavigationBackClick")
+    public static void onnavigationClicked(Toolbar toolbar,int b){
+        toolbar.setNavigationOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+               // do here what you want..
+            }
+        });
+    }
+}

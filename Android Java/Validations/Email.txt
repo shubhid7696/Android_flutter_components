@@ -1,0 +1,19 @@
+String emailPattern = "[a-zA-Z0-9._-]+@[a-z]+\\.+[a-z]+";
+
+emailValidate .addTextChangedListener(new TextWatcher() { 
+    public void afterTextChanged(Editable s) { 
+
+    if (email.matches(emailPattern) && s.length() > 0)
+        { 
+            Toast.makeText(getApplicationContext(),"valid email address",Toast.LENGTH_SHORT).show();
+            // or
+            textView.setText("valid email");
+        }
+        else
+        {
+             Toast.makeText(getApplicationContext(),"Invalid email address",Toast.LENGTH_SHORT).show();
+            //or
+            textView.setText("invalid email");
+        }
+    } 
+}); 

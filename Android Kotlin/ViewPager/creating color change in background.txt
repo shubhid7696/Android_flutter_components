@@ -1,0 +1,4 @@
+https://www.raywenderlich.com/324-viewpager-tutorial-getting-started-in-kotlin
+
+
+http://kubaspatny.github.io/2014/09/18/viewpager-background-transition/

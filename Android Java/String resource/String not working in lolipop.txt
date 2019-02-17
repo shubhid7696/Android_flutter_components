@@ -1,0 +1,11 @@
+&&&&&&&&&&&&&&&&&&firstly make it in html format.&&&&&&&&&&&&&&&&&&&&
+
+<string name="splash_title_for_lolipop"><![CDATA[ <font color="#2D1F0F">Love </font> <font color="#ffffff"><b>Astro</b></font><font color="#2D1F0F"> Solution</font>]]></string>
+
+&&&&&&&&&&&&&&&&&&now use the abobe string only in lilopop&&&&&&&&&&&&&&&&&&&&
+	textViewBanner = view.findViewById(R.id.some id);
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) {
+            textViewBanner.setText(Html.fromHtml(getString(R.string.home_title_for_lolipop)));
+        }
+
+this way we can set the string resource of diffrent colored characters in lolipop.

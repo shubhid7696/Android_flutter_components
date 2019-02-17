@@ -1,0 +1,17 @@
+/////////////Use checkbox and change the input type accordingly.\\\\\\\\\\\\\
+
+public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+    int start,end;
+    Log.i("inside checkbox chnge",""+isChecked);
+    if(!isChecked){
+        start=passWordEditText.getSelectionStart();
+        end=passWordEditText.getSelectionEnd();
+        passWordEditText.setTransformationMethod(new PasswordTransformationMethod());;
+        passWordEditText.setSelection(start,end);
+    }else{
+        start=passWordEditText.getSelectionStart();
+        end=passWordEditText.getSelectionEnd();
+        passWordEditText.setTransformationMethod(null);
+        passWordEditText.setSelection(start,end);
+    }
+}

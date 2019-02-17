@@ -1,0 +1,16 @@
+<!-------------simple starting an activity------------------->
+	startActivity(new Intent(Activity1.class,Activity2.class));
+
+<!-------------simple starting an activity------------------->
+	Intent intent_object = new Intent(Activity1.class,Activity2.class);
+	startActivity(intent_object);
+
+<!-------------passing data to an activity------------------->
+	starting activity
+	Intent intent_object = new Intent(Activity1.class,Activity2.class);
+	intent_object.putExtra(key,value);
+	startActivity(intent_object);
+
+	finishing activity
+	Intent intent = getIntent();
+        String fragment_choice = intent.getStringExtra("fragment_name");

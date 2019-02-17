@@ -1,0 +1,45 @@
+INCLUDE THE DetailTransition FILE
+
+
+first fragment
+
+xml
+     <ImageView
+        android:id="@+id/image5"
+        android:layout_width="127dp"
+        android:layout_height="114dp"
+        android:src="@drawable/lion"
+        android:transitionName="sharedImage" //THIS NAME MUST BE SAME IN BOTH FRAGMENTS
+	 />
+
+JAVA FILE
+
+final ImageView image = view.findViewById(R.id.image5);
+        final BlankFragment2 details = new BlankFragment2();
+        //final BlankFragment2 details1 = new BlankFragment2();
+
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+                details.setSharedElementEnterTransition(new DetailsTransition());
+                details.setEnterTransition(null);
+                setExitTransition(null);
+                details.setSharedElementReturnTransition(new DetailsTransition());
+            }
+
+
+
+        getActivity().getWindow().setExitTransition(null);
+        image.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                getActivity().getSupportFragmentManager()
+                        .beginTransaction()
+                        .addSharedElement(image, "sharedImage")
+                        .replace(R.id.container, details)
+                        .addToBackStack(null)
+                        .commit();
+            }
+        });
+
+second fragment
+
+==========NOTHING==========

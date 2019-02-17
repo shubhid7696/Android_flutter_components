@@ -1,0 +1,4 @@
+use 
+	app:backgroundTint=""
+
+not android background

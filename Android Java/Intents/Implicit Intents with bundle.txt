@@ -1,0 +1,25 @@
+<!-------------simple starting an activity------------------->
+	startActivity(new Intent(Activity1.class,Activity2.class));
+
+<!-------------simple starting an activity------------------->
+	Intent intent_object = new Intent(Activity1.class,Activity2.class);
+	startActivity(intent_object);
+
+<!-------------passing data to an activity------------------->
+	//Create the bundle
+	Bundle bundle = new Bundle();
+	//Add your data from getFactualResults method to bundle
+	bundle.putString("VENUE_NAME", venueName);
+	//Add the bundle to the intent
+	i.putExtras(bundle);
+	startActivity(i);
+
+	//finishing activity
+	Bundle bundle = getIntent().getExtras();
+	//Extract the data…
+	String venName = bundle.getString("VENUE_NAME");        
+
+	//Create the text view
+	TextView textView = new TextView(this);
+	textView.setTextSize(40);
+	textView.setText(venName);

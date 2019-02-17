@@ -1,0 +1,34 @@
+//	++++++++++	METHOD FOR SHAKE ANIMATION	++++++++++	\\
+
+	public TranslateAnimation shakeError() {
+        	TranslateAnimation shake = new TranslateAnimation(0, 10, 0, 0);
+	        shake.setDuration(500);
+	        shake.setInterpolator(new CycleInterpolator(7));
+        	return shake;
+	}
+
+//++++SHAKE ANIMATION++++\\
+	view.setText(shakeError); 
+
+++++++++++++++Applied like this on constrain layout ++++++++++++++
+view.findViewById(R.id.feedback_holder).startAnimation(new Animation().shakeError());
+
+
+%%%%%%%%%%%%%%%%%	inside fragment		%%%%%%%%%%%%%%%%
+final android.view.animation.Animation shake = AnimationUtils.loadAnimation(getContext(), R.anim.shake);
+
+//apply to desired view
+
+                    feedbackMsg.startAnimation(shake);
+
+//create xml in anim resource file
+	<?xml version="1.0" encoding="utf-8"?>
+	<set xmlns:android="http://schemas.android.com/apk/res/android">
+	    <translate
+	        android:duration="70"
+	        android:fromXDelta="-10"
+	        android:interpolator="@android:anim/linear_interpolator"
+	        android:repeatCount="5"
+	        android:repeatMode="reverse"
+	        android:toXDelta="10" />
+	</set>

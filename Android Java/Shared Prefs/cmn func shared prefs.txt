@@ -1,0 +1,43 @@
+package com.love.astrology.solution.Extra_classes;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.widget.Toast;
+
+public class SharedPrefs {
+
+    private SharedPreferences prefs;
+    private Context context;
+    private SharedPreferences.Editor editor;
+
+    public SharedPrefs(Context context) {
+        this.context = context;
+        prefs = this.context.getSharedPreferences("Profile_Prefs", context.MODE_PRIVATE);
+        editor = prefs.edit();
+    }
+
+    public void setSharedPrefs(String email, String pwd) {
+        editor.putString("USERNAME", email);
+        editor.putString("PASSWORD", pwd);
+        editor.commit();
+    }
+
+    public void setProfileStatus(String val){
+        if(val.equals("SIGN_IN"))
+            editor.putBoolean("SIGNED_IN",true);
+        else
+            editor.putBoolean("SIGNED_IN",false);
+        editor.commit();
+    }
+
+    public Boolean getProfileStatus(){
+        return prefs.getBoolean("SIGNED_IN",false);
+    }
+    public String getSharedPrefs(String val) {
+        if (val.equals("USERNAME"))
+            return prefs.getString("USERNAME", null);
+        else
+            return prefs.getString("PASSWORD", null);
+    }
+    
+}

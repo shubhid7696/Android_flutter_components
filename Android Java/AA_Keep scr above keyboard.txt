@@ -1,0 +1,3 @@
+<!----------	goto manifest file	----------!>
+and add this line to the activity containing your form.
+            android:windowSoftInputMode="adjustPan"

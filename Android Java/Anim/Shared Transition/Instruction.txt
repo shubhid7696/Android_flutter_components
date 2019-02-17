@@ -1,0 +1,6 @@
+https://github.com/codepath/android_guides/wiki/Shared-Element-Activity-Transition
+
+
+Note: By default android.util.Pair will be imported but we want to select the android.support.v4.util.Pair class instead.
+
+always give transitionName same in two diffrent screens
