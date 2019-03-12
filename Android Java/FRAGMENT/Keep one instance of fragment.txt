@@ -1,0 +1,15 @@
+    public void loadFragment(Fragment loadFragment, String tag){              
+        FragmentManager fragManager = getSupportFragmentManager();            
+        FragmentTransaction fragTransaction = fragManager.beginTransaction(); 
+        Fragment fragment = fragManager.findFragmentByTag(tag);               
+                                                                              
+        if(fragment == null){                                                 
+            fragTransaction.replace(R.id.content_main,loadFragment,tag);      
+        }else{                                                                
+            fragTransaction.replace(R.id.content_main,fragment,tag);          
+        }                                                                     
+        fragTransaction.addToBackStack(tag);                                  
+        fragTransaction.commit();                                             
+    }                                                                         
+
+——————————————— OR USE ID AS USED BY GOOGLE ———————————————

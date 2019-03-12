@@ -44,6 +44,19 @@ public class HomeFragment extends Fragment {
         viewPager = view.findViewById(R.id.image_slider_pager);
         viewPager.setAdapter(new Image_Slider_Adapter(getContext(),images));
 
+//#########this listener is to handle the current page count ##########
+        viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
+            @Override
+            public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {
+                currentPage = viewPager.getCurrentItem();
+            }
+            @Override
+            public void onPageSelected(int position) {
+            }
+            @Override
+            public void onPageScrollStateChanged(int state) {
+            }
+        });
         
         final Handler handler = new Handler();
         final Runnable update = new Runnable() {
