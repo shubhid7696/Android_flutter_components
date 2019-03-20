@@ -1,0 +1,4 @@
+        Glide.with(this)
+            .load("URL OF HE IMAGE")
+            .apply(RequestOptions.circleCropTransform())
+            .into(img)
