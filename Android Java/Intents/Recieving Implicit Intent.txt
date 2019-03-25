@@ -1,0 +1,33 @@
+//--------------------      IN MANIFEST FILE        --------------------
+        <activity android:name=".MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+
+///this is necessary to tell chooser that what your app will recieve.
+
+
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="http"
+                    android:host="developer.android.com" />
+            </intent-filter>
+        </activity>
+
+--------------------        in main activity file       --------------------
+//this is the method to recieve data during startup.
+
+        Intent intent = getIntent();
+        Uri uri = intent.getData();
+        if (uri != null) {
+            String uri_string = getString(R.string.uri_label)
+                    + uri.toString();
+            TextView textView = findViewById(R.id.uriText);
+            textView.setText(uri_string);
+        }
+
+
+
