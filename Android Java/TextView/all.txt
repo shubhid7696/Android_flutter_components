@@ -1,0 +1,4 @@
+for creating strike through shadows and links in part of string 
+
+have refrence from here 
+https://guides.codepath.com/android/Working-with-the-TextView

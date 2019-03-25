@@ -1,0 +1,31 @@
+<<--------------------      IMPLICIT INTENT TO SEND URL TYPE        -------------------->>
+    public void openWebsite(View view) {
+        String url = websiteEditText.getText().toString().trim();
+        Uri weburl = Uri.parse(url);
+
+        Intent intent = new Intent(Intent.ACTION_VIEW,weburl);
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
+    }
+
+<<--------------------      IMPLICIT INTENT TO SEND LOCATION TYPE        -------------------->>
+    public void openLocation(View view) {
+        String location = locationEditText.getText().toString().trim();
+        Uri loc = Uri.parse("geo:0,0?q="+location);
+        Intent intent = new Intent(Intent.ACTION_VIEW,loc);
+        if (intent.resolveActivity(getPackageManager()) != null) {
+            startActivity(intent);
+        }
+    }
+
+<<--------------------      IMPLICIT INTENT TO SEND SHARING TEXT TYPE        -------------------->>
+    public void shareThisText(View view) {
+        String str = stringEditText.getText().toString().trim();
+        ShareCompat.IntentBuilder
+                .from(this)
+                .setType("text/plain")
+                .setChooserTitle("Share this text with: ")
+                .setText(str)
+                .startChooser();
+    }
