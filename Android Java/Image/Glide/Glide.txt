@@ -1,0 +1,18 @@
+//adding dependency in gradle file.
+//then add this method for setting cache strategy.
+
+
+private RequestOptions mOptions;
+
+// this one will be inside constructor.
+
+       mOptions = new RequestOptions()
+               .centerCrop().placeholder(R.drawable.round_logo).error(R.drawable.img_not_found)
+               .diskCacheStrategy(DiskCacheStrategy.NONE).skipMemoryCache(true).priority(Priority.HIGH);
+
+// use this to load image in imagview
+        Glide.with(mContext).load(imgUrl)
+               .apply(mOptions)
+               .into(viewHolder.mOfferImg);
+
+
