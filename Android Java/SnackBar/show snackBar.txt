@@ -1,0 +1,8 @@
+//whereever you want to show snackbar 
+//the parent layout must be coordinator layout.
+
+
+//----------    GOOGLE SAYS COMPLETE NO TO SNACKBAR CUSTOMIZATIONS AND DISAPLAY ONLY A SHORT MESSAGE WITH SINGLE BUTTON     ---------
+
+Snackbar snackbar = Snackbar.make(coordinatorLayout,"WhatsApp Not found in your phone",Snackbar.LENGTH_LONG);
+                    snackbar.show();

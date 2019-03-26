@@ -1,0 +1,14 @@
+
+//sharing text with other apps.
+//if you share something from external storage then you require READ WRITE STORAGE permission and same for reciving app.
+//Share Intent builder is same as Intent with bundle for sharing data.
+
+    public void shareThisText(View view) {
+        String str = stringEditText.getText().toString().trim();
+        ShareCompat.IntentBuilder
+                .from(this)
+                .setType("text/plain")
+                .setChooserTitle("Share this text with: ")
+                .setText(str)
+                .startChooser();
+    }
