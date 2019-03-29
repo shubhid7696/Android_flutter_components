@@ -1,0 +1,87 @@
+package com.example.menus;
+
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.support.v7.widget.Toolbar;
+import android.view.ActionMode;
+import android.view.ContextMenu;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.MenuItem;
+import android.view.View;
+import android.widget.TextView;
+import android.widget.Toast;
+
+public class MainActivity extends AppCompatActivity {
+
+    private ActionMode mActionMode;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_main);
+
+        Toolbar toolbar = findViewById(R.id.toolbar);
+        setSupportActionBar(toolbar);
+
+        TextView v = findViewById(R.id.asdads);
+
+        //registerForContextMenu(v);
+        v.setOnLongClickListener(new View.OnLongClickListener() {
+            @Override
+            public boolean onLongClick(View v) {
+                if (mActionMode != null) return false;
+                // Start the contextual action bar
+                // using the ActionMode.Callback.
+                mActionMode =
+                        MainActivity.this.startActionMode(mActionModeCallback);
+                v.setSelected(true);
+                return true;
+            }
+        });
+    }
+
+    public ActionMode.Callback mActionModeCallback = new
+            ActionMode.Callback() {
+                @Override
+                public boolean onCreateActionMode(ActionMode mode, Menu menu) {
+                    // Inflate a menu resource providing context menu items
+                    MenuInflater inflater = mode.getMenuInflater();
+                    inflater.inflate(R.menu.options_menu, menu);
+                    return true;
+                }
+
+                // Called each time ActionMode is shown. Always called after
+                // onCreateActionMode.
+                @Override
+                public boolean onPrepareActionMode(ActionMode mode, Menu menu) {
+                    return false; // Return false if nothing is done
+                }
+
+                // Called when the user selects a contextual menu item
+                @Override
+                public boolean onActionItemClicked(ActionMode mode, MenuItem item) {
+                    switch (item.getItemId()) {
+                        case R.id.action_settings:
+                            Toast.makeText(MainActivity.this, "asdadlkajdsaklsdjlajsd selected", Toast.LENGTH_SHORT).show();
+                            mode.finish();
+                            return true;
+                        case R.id.action_order:
+                            Toast.makeText(MainActivity.this, "asdadlkajdsaklsdjlajsd selected", Toast.LENGTH_SHORT).show();
+                            mode.finish();
+                            return true;
+                        default:
+                            return false;
+                    }
+                }
+
+                // Called when the user exits the action mode
+                @Override
+                public void onDestroyActionMode(ActionMode mode) {
+                    mActionMode = null;
+                }
+            };
+
+
+}
+
