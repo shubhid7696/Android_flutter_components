@@ -1,0 +1,38 @@
+//TRY IMPLEMENTING CONTEXTUAL APPBAR INSTEAD OF CONTEXT MENU.
+
+// create an item on which you want to show context menu on long press 
+
+// then create menu resource file for context menu 
+
+// Registering the context menu to the TextView of the article.
+TextView article_text = findViewById(R.id.article);
+registerForContextMenu(article_text);
+
+/*  Multiple views can be registered to the same context menu. If you want each item in a ListView or GridView to provide the same context menu, register all items for a context menu by passing the ListView or GridView to registerForContextMenu().  */
+
+//The onCreateContextMenu() method is where you define the menu items, usually by inflating a menu resource.
+
+For example:
+
+@Override
+public void onCreateContextMenu(ContextMenu menu, View v,
+                         ContextMenu.ContextMenuInfo menuInfo) {
+   super.onCreateContextMenu(menu, v, menuInfo);
+   MenuInflater inflater = getMenuInflater();
+   inflater.inflate(R.menu.menu_context, menu);
+}
+
+//PERFORMING OPERATION WHEN A CONTEXT MENU ITEM IS SELECTED.
+@Override
+public boolean onContextItemSelected(MenuItem item) {
+   switch (item.getItemId()) {
+      case R.id.context_edit:
+         editNote();
+         return true;
+      case R.id.context_share:
+         shareNote();
+         return true;
+      default:
+         return super.onContextItemSelected(item);
+   }
+}
