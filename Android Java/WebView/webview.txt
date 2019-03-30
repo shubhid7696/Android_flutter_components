@@ -1,0 +1,76 @@
+package com.mantrm.activity.webView;
+
+import android.os.Handler;
+import android.support.v7.app.AppCompatActivity;
+import android.os.Bundle;
+import android.view.KeyEvent;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import android.widget.Toast;
+
+import com.mantrm.R;
+
+public class WebViewActivity extends AppCompatActivity {
+
+
+    private WebView mWebView;
+    private boolean doubleBackToExitPressedOnce = false;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_web_view);
+
+        initiateViews();
+
+
+    }
+
+    private void initiateViews() {
+        mWebView = findViewById(R.id.webView);
+
+        mWebView.getSettings().setJavaScriptEnabled(true);
+        mWebView.setWebViewClient(new MyWebViewClient());
+        mWebView.loadUrl("https://www.mantrm.com/");
+
+    }
+
+    private class MyWebViewClient extends WebViewClient {
+        @Override
+        public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+            return super.shouldOverrideUrlLoading(view, request);
+        }
+    }
+
+/*    @Override
+    public void onBackPressed() {
+        super.onBackPressed();
+    }*/
+
+
+//THIS CODE HERE HANDLE BACK PRESS EVENTS LIKE GO BACK TO PREVIOUS PAGE OR CONFIRM EXIT.
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if ((keyCode == KeyEvent.KEYCODE_BACK) && this.mWebView.canGoBack()) {
+            this.mWebView.goBack();
+            return true;
+        }else {
+            if (doubleBackToExitPressedOnce) {
+                return super.onKeyDown(keyCode, event);
+            }
+
+            this.doubleBackToExitPressedOnce = true;
+            Toast.makeText(this, "Please click BACK again to exit", Toast.LENGTH_SHORT).show();
+            new Handler().postDelayed(new Runnable() {
+
+                @Override
+                public void run() {
+                    doubleBackToExitPressedOnce=false;
+                }
+            }, 1500);
+            return true;
+        }
+        //return super.onKeyDown(keyCode, event);
+    }
+}

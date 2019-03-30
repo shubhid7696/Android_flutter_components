@@ -1,0 +1,26 @@
+
+//THIS CODE HERE HANDLE BACK PRESS EVENTS LIKE GO BACK TO PREVIOUS PAGE OR CONFIRM EXIT.
+    @Override
+    public boolean onKeyDown(int keyCode, KeyEvent event) {
+        if ((keyCode == KeyEvent.KEYCODE_BACK) && this.mWebView.canGoBack()) {
+            this.mWebView.goBack();
+            return true;
+        }else {
+            if (doubleBackToExitPressedOnce) {
+                return super.onKeyDown(keyCode, event);
+            }
+
+            this.doubleBackToExitPressedOnce = true;
+            Toast.makeText(this, "Please click BACK again to exit", Toast.LENGTH_SHORT).show();
+            new Handler().postDelayed(new Runnable() {
+
+                @Override
+                public void run() {
+                    doubleBackToExitPressedOnce=false;
+                }
+            }, 1500);
+            return true;
+        }
+        //return super.onKeyDown(keyCode, event);
+    }
+}

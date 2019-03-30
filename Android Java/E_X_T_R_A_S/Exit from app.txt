@@ -1,0 +1,10 @@
+// two ways to do this. 
+simply use  ----->    
+        System.exit(1);
+
+second way is   ----->
+
+    Intent homeIntent = new Intent(Intent.ACTION_MAIN);
+        homeIntent.addCategory( Intent.CATEGORY_HOME );
+        homeIntent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);  
+        startActivity(homeIntent); 
