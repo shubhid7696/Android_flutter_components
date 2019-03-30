@@ -30,7 +30,16 @@ public class WebViewActivity extends AppCompatActivity {
     private void initiateViews() {
         mWebView = findViewById(R.id.webView);
 
-        mWebView.getSettings().setJavaScriptEnabled(true);
+    m   WebView.getSettings().setJavaScriptEnabled(true);
+        mWebView.getSettings().setUseWideViewPort(true);
+        mWebView.getSettings().setDomStorageEnabled(true);
+        mWebView.getSettings().setLoadWithOverviewMode(true);
+        mWebView.getSettings().setUseWideViewPort(true);
+    
+        mWebView.getSettings().setRenderPriority(WebSettings.RenderPriority.HIGH);
+        mWebView.getSettings().setBuiltInZoomControls(false);
+        mWebView.getSettings().setLoadsImagesAutomatically(true);
+        
         mWebView.setWebViewClient(new MyWebViewClient());
         mWebView.loadUrl("https://www.mantrm.com/");
 
