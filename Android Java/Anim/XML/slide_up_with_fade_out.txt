@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set xmlns:android="http://schemas.android.com/apk/res/android">
+    <alpha xmlns:android="http://schemas.android.com/apk/res/android"
+        android:fromAlpha="0"
+        android:toAlpha="1.0"
+        android:duration="2000" />
+    <translate
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:duration="1500"
+        android:fromYDelta="10%p"
+        android:toXDelta="0%p"
+        />
+</set>
+
+// you can also use this for duration
+
+        android:duration="@android:integer/config_longAnimTime"

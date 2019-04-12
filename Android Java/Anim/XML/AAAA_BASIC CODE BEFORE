@@ -1,0 +1,5 @@
+USE THIS TO ADD XML ANIM ON A VIEW 
+
+        Animation anim = AnimationUtils.loadAnimation(this,R.anim.splash_image_fade_slideup);
+        ImageView imv = findViewById(R.id.img);
+        imv.startAnimation(anim);

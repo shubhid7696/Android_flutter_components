@@ -17,3 +17,6 @@ final AnimatorSet mAnimatorSet = new AnimatorSet();
     
    }
 });
+
+
+//USE ANIMATION_SET  INSTEAD OF THIS THAT ONE IS MUCH MORE APPROPRIATE.
