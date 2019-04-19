@@ -1,0 +1,7 @@
+rotates a view continuly.
+        
+        ImageView tutorial1 = view.findViewById ( R.id.tutorial1 );
+        ObjectAnimator flip = ObjectAnimator.ofFloat ( tutorial1, "rotationY", 0f, 360f );
+        flip.setDuration ( 2000 );
+        flip.setRepeatCount ( 100 );
+        flip.start ();

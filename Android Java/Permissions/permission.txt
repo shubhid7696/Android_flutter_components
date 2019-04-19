@@ -1,0 +1,87 @@
+//single class file to manage permissions.
+
+package barber.com.Utils;
+
+import android.Manifest;
+import android.app.Activity;
+import android.content.DialogInterface;
+import android.content.pm.PackageManager;
+import android.os.Build;
+import android.support.annotation.NonNull;
+import android.support.v4.app.ActivityCompat;
+import android.support.v4.content.ContextCompat;
+import android.support.v7.app.AlertDialog;
+import android.support.v7.app.AppCompatActivity;
+import android.util.Log;
+
+public class PermissionHelper implements ActivityCompat.OnRequestPermissionsResultCallback {
+
+    private AppCompatActivity activity;
+    private String locationPermissions;
+    private final int PERMISSION_REQUEST_CODE = 200;
+    private String[] permissions = {Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION};
+
+    public PermissionHelper(Activity activity) {
+        this.activity = (AppCompatActivity) activity;
+        Log.d("PERM","1");
+    }
+
+    public boolean checkLocationPermission() {
+        Log.d("PERM","2");
+        //if(Build.VERSION.SDK_INT >= Build.VERSION_CODES.M){
+            for(String perm:permissions){
+                if (ActivityCompat.checkSelfPermission(activity,perm) != PackageManager.PERMISSION_GRANTED){
+                    Log.d("PERM","3");
+                    return false;
+                }
+            }
+        //}
+        return true;
+    }
+
+    public void requestPermission() {
+        Log.d("PERM","4");
+        ActivityCompat.requestPermissions(activity,permissions,PERMISSION_REQUEST_CODE);
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int requestCode, @NonNull String[] strings, @NonNull int[] grantResults) {
+        switch(requestCode){
+            case PERMISSION_REQUEST_CODE:
+                if(grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED){
+                    //startLocationUpdates();
+                    //Helper.snakeBar(this,loginActivityBinding.aaa,getString(R.string.permission_granted));
+                    Log.d("PERM","5");
+                }else{
+                    //Helper.snakeBar(this,loginActivityBinding.aaa,getString(R.string.permission_denied));
+                    Log.d("PERM","6");
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                        if (ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_FINE_LOCATION)
+                                != PackageManager.PERMISSION_GRANTED &&
+                                ContextCompat.checkSelfPermission(activity, Manifest.permission.ACCESS_COARSE_LOCATION)
+                                        != PackageManager.PERMISSION_GRANTED) {
+                            showMessageOKCancel("You need to allow access permissions",
+                                    new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog, int which) {
+                                            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                                                requestPermission();
+                                            }
+                                        }
+                                    });
+                        }
+                    }
+                }
+                break;
+        }
+    }
+    private void showMessageOKCancel(String message, DialogInterface.OnClickListener okListener) {
+        new AlertDialog.Builder(activity)
+                .setMessage(message)
+                .setPositiveButton("OK", okListener)
+                .setNegativeButton("Cancel", null)
+                .create()
+                .show();
+    }
+}
+
