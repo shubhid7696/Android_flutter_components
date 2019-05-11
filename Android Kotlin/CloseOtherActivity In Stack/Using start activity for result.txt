@@ -1,0 +1,49 @@
+from activity "A" to activity "B"
+
+btn1.setOnClickListener{
+            startActivity(Intent(this,Main2Activity::class.java))
+        }
+
+then from activity "B" to activity "C"
+
+ btn2.setOnClickListener{
+            //startActivityForResult(Intent(this,Main3Activity::class.java),1003)
+            startActivity(Intent(this,Main3Activity::class.java))
+        }
+
+then in result 
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        //if(requestCode == Activity.RESULT_OK || data!!.equals(1003)) {
+           // if (requestCode.equals(1003)) finish()
+        /*}else {
+
+        }*/
+        if(resultCode == Activity.RESULT_OK){
+            if(data!!.dataString!!.equals("1003")){
+                finish()
+            }
+        }
+        //THE METHOOD BELOW WON"T WORK AS MATCH STRING NOT INT LIKE DONE BELOW
+        /*if(resultCode == Activity.RESULT_OK){
+            if(data!!.dataString!!.equals(1003)){ //this line is matching int not string this y this way doesn't work.
+                finish()
+            }
+        }*/
+    }
+
+
+then in activity "C" before finish sen result data to activity "B" to close c and b same time.
+
+btn3.setOnClickListener {
+            /*val data = Intent();
+            val text = 1003
+            data.setData(Uri.parse(text.toString()))
+            setResult(Activity.RESULT_OK, data)*/
+
+           // finishActivity(1003)
+            val intent = Intent(this,MainActivity::class.java)
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+            startActivity(intent)
+            finish()
+        }
