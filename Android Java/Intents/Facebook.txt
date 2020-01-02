@@ -1,0 +1,17 @@
+// share image url with some caption on facebook
+
+public static void shareOnFacebook(Activity activity,String score, String shareLink) {
+
+        FacebookSdk.sdkInitialize(activity.getApplicationContext());
+
+        String scoreText = "Product improvement is " + score+"%";
+
+        ShareLinkContent linkContent = new ShareLinkContent.Builder()
+                .setContentUrl(Uri.parse(shareLink))
+                .setQuote(scoreText)
+                .build();
+
+        ShareDialog shareDialog = new ShareDialog(activity);
+        shareDialog.show(linkContent, ShareDialog.Mode.AUTOMATIC);
+
+    }

@@ -1,0 +1,101 @@
+// remove facebook  and twitter from chooser
+// getting app icon issue then look below one
+
+
+private void chooserForOtherOption(String score, String shareLink) {
+        mBinding.progress.setVisibility(View.VISIBLE);
+
+//        if (mMeasureScoreModel.getProductModel() != null) {
+//            if (!mMeasureScoreModel.getProductModel().getProductImage().isEmpty() && !mMeasureScoreModel.getProductModel().getProductImage().equals("null")) {
+                Picasso.get().load(shareLink).into(mBinding.imageViewToShare, new Callback() {
+                    @Override
+                    public void onSuccess() {
+                        new Handler().postDelayed(() -> {
+                            mBinding.progress.setVisibility(View.INVISIBLE);
+                            Bitmap bitmap = getBitmapFromView(mBinding.imageViewToShare);
+                            String scoreText = "Product improvement is " + score + "%";
+                                    // get available share intents
+                            List<Intent> targets = new ArrayList<Intent>();
+                            Intent template = new Intent(Intent.ACTION_SEND);
+                            template.setType("text/plain");
+                            List<ResolveInfo> candidates = requireContext().getPackageManager().
+                                    queryIntentActivities(template, 0);
+
+                            // remove facebook which has a broken share intent
+                            for (ResolveInfo candidate : candidates) {
+                                String packageName = candidate.activityInfo.packageName;
+                                if (!packageName.equals("com.facebook.katana") &&
+                                        !packageName.equals("com.facebook.orca") &&
+                                        !packageName.equals("com.facebook.lite") &&
+                                        !packageName.equals("com.facebook.mlite") &&
+                                        !packageName.equals("com.twitter.android")) {
+                                    Intent target = new Intent(android.content.Intent.ACTION_SEND);
+                                    target.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                    target.setType("text/plain");
+                                    target.putExtra(Intent.EXTRA_TEXT, scoreText+"\n\n"+shareLink);
+                                    //target.putExtra(Intent.EXTRA_HTML_TEXT,);
+                                    //target.setType("image/png");
+                                    target.setPackage(packageName);
+                                    targets.add(target);
+                                }
+                            }
+                            Intent chooser = Intent.createChooser(targets.remove(0), "Share using");
+                            chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, targets.toArray(new Parcelable[]{}));
+                            startActivity(chooser);
+                        }, 500);
+                    }
+
+                    @Override
+                    public void onError(Exception e) {
+                    }
+                });
+//            } else {
+//                shareMeasureText(score);
+//            }
+//        } else {
+//            shareMeasureText(score);
+//        }
+
+        b = new Bundle();
+        b.putString(AnalyticsManger.ActionEventsKeys.MyRecordsDetails.getActionEventsKey(), AnalyticsManger.ActionEventsValues.ShareScore.getActionEventsValue()
+                + ", Measure Score: " + mMeasureScoreModel.getSmileScoreModel().getTryScore());
+        AnalyticsManger.getAnalyticInstance(getActivity()).actionEvent(AnalyticsManger.ActionEventsKeys.MyRecordsDetails.getActionEventsKey(), b);
+    }
+
+
+
+
+
+
+
+
+mBinding.progress.setVisibility(View.INVISIBLE);
+                            //Bitmap bitmap = getBitmapFromView(mBinding.imageViewToShare);
+                            String scoreText = "Product improvement is " + score + "%";
+
+
+                            Intent email = new Intent(Intent.ACTION_SEND);
+                            email.putExtra(Intent.EXTRA_TEXT, scoreText+"\n\n"+shareLink);
+                            email.setType("text/plain");
+
+                            List<ResolveInfo> candidates = requireContext().getPackageManager().queryIntentActivities(email, 0);
+
+                            List<Intent> targets = new ArrayList<>();
+                            for(ResolveInfo candidate : candidates) {
+                                String name = candidate.activityInfo.name;
+                                String packageName = candidate.activityInfo.packageName;
+                                int icon = candidate.activityInfo.icon;
+
+                                Intent intent = new Intent();
+                                intent.setComponent(new ComponentName(packageName, name));
+
+                                //if(!packageName.contains("facebook") && !packageName.contains("twitter")) {
+                                    intent = new LabeledIntent(intent, packageName, name, icon);
+				    // TRY AFTER REMOVING ABOVE LABELEINTENT TOO.
+                                //}
+
+                                targets.add(intent);
+                            }
+                            Intent chooser = Intent.createChooser(targets.remove(0), "Share");
+                            chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, targets.toArray(new Parcelable[]{}));
+                            startActivity(chooser);
