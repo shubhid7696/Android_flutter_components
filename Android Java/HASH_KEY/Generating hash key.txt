@@ -16,3 +16,29 @@ public void printHashKey() {
 
         }
     }
+    
+    // PackageManager.GET_SIGNATURES is deprecated
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+                    PackageInfo packageInfo = pm.getPackageInfo(packageName, PackageManager.GET_SIGNING_CERTIFICATES);
+                    if (packageInfo == null
+                            || packageInfo.signingInfo == null) {
+                        return null;
+                    }
+                    if(packageInfo.signingInfo.hasMultipleSigners()){
+                        return signatureDigest(packageInfo.signingInfo.getApkContentsSigners());
+                    }
+                    else{
+                        return signatureDigest(packageInfo.signingInfo.getSigningCertificateHistory());
+                    }
+                }
+                else {
+                    @SuppressLint("PackageManagerGetSignatures")
+                    PackageInfo packageInfo = pm.getPackageInfo(packageName, PackageManager.GET_SIGNATURES);
+                    if (packageInfo == null
+                            || packageInfo.signatures == null
+                            || packageInfo.signatures.length == 0
+                            || packageInfo.signatures[0] == null) {
+                        return null;
+                    }
+                    return signatureDigest(packageInfo.signatures);
+                }
